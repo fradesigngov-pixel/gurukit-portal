@@ -3,120 +3,382 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FraDesign GuruKit</title>
-  <meta name="description" content="Portal resmi FraDesign GuruKit untuk administrasi guru.">
-  <link rel="icon" type="image/png" href="./favicon.png">
+  <meta name="theme-color" content="#102b4c">
+  <meta name="description" content="FraDesign GuruKit membantu guru mengelola administrasi pembelajaran, data siswa, jurnal, penilaian, dan laporan dalam satu aplikasi.">
+  <meta property="og:title" content="FraDesign GuruKit | Administrasi Guru Lebih Mudah">
+  <meta property="og:description" content="Platform administrasi pembelajaran untuk guru. Masuk ke GuruKit atau pelajari fitur dan paketnya.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://gurukit.fradesign.web.id/">
+  <link rel="canonical" href="https://gurukit.fradesign.web.id/">
+  <link rel="icon" type="image/png" sizes="512x512" href="./favicon.png">
+  <link rel="apple-touch-icon" href="./favicon.png">
+  <title>FraDesign GuruKit | Administrasi Guru Lebih Mudah</title>
   <style>
+    :root {
+      --navy: #102b4c;
+      --navy-2: #173b63;
+      --gold: #c49a4a;
+      --gold-soft: #f4ead5;
+      --ink: #17263a;
+      --muted: #68778a;
+      --line: #e5eaf0;
+      --paper: #ffffff;
+      --wash: #f5f7fa;
+      --wash-blue: #edf2f8;
+      --shadow: 0 18px 50px rgba(16, 43, 76, .09);
+      --radius: 20px;
+    }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
     body {
       margin: 0;
-      font-family: Inter, Arial, sans-serif;
-      color: #17243a;
-      background: #f5f7fb;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
-    header {
-      padding: 22px 7%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #fff;
-      border-bottom: 1px solid #e8edf4;
+    a { color: inherit; }
+    .container { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+    .site-header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(255,255,255,.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(229,234,240,.9);
     }
-    .brand { font-size: 20px; font-weight: 800; }
-    .brand span { color: #c49a52; }
+    .nav-wrap { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; min-width: max-content; }
+    .brand img { width: 52px; height: 48px; object-fit: contain; }
+    .brand-name { display: flex; flex-direction: column; gap: 2px; line-height: 1.05; }
+    .brand-name strong { color: var(--navy); font-size: 18px; letter-spacing: -.5px; }
+    .brand-name span { color: var(--muted); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-links a { color: #536276; font-size: 13px; font-weight: 650; text-decoration: none; transition: color .2s ease; }
+    .nav-links a:hover { color: var(--navy); }
+    .nav-links .nav-login { color: white; background: var(--navy); padding: 12px 19px; border-radius: 10px; }
+    .nav-links .nav-login:hover { background: var(--navy-2); color: white; }
+    .menu-toggle { display: none; border: 1px solid var(--line); color: var(--navy); background: white; border-radius: 10px; width: 42px; height: 42px; font-size: 21px; cursor: pointer; }
+
     .hero {
-      max-width: 1050px;
-      margin: 75px auto;
-      padding: 55px 30px;
-      text-align: center;
+      position: relative; overflow: hidden;
+      padding: 82px 0 78px;
+      background: linear-gradient(135deg, #f7f9fc 0%, #eef3f9 57%, #f8f6f1 100%);
+      border-bottom: 1px solid var(--line);
     }
-    .tag {
-      display: inline-block;
-      padding: 9px 16px;
-      border-radius: 30px;
-      background: #e9eef8;
-      color: #304b76;
-      font-size: 13px;
-      font-weight: 700;
+    .hero::before, .hero::after { content: ""; position: absolute; border-radius: 50%; pointer-events: none; }
+    .hero::before { width: 480px; height: 480px; right: -170px; top: -245px; border: 1px solid rgba(196,154,74,.22); }
+    .hero::after { width: 340px; height: 340px; left: -220px; bottom: -235px; background: rgba(16,43,76,.035); }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: 60px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; padding: 8px 13px; border: 1px solid #dce5ef; border-radius: 999px; color: var(--navy-2); background: rgba(255,255,255,.72); font-size: 11px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px rgba(196,154,74,.14); }
+    h1 { margin: 24px 0 18px; max-width: 660px; color: var(--navy); font-size: clamp(42px, 5.5vw, 67px); line-height: 1.04; letter-spacing: -.055em; font-weight: 780; }
+    h1 em { color: var(--gold); font-style: normal; }
+    .hero-copy { max-width: 590px; color: #617187; font-size: 17px; line-height: 1.85; }
+    .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
+    .btn { display: inline-flex; justify-content: center; align-items: center; gap: 10px; min-height: 50px; padding: 0 23px; border-radius: 11px; text-decoration: none; font-size: 14px; font-weight: 750; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { color: white; background: var(--navy); box-shadow: 0 10px 22px rgba(16,43,76,.16); }
+    .btn-primary:hover { background: var(--navy-2); box-shadow: 0 13px 27px rgba(16,43,76,.2); }
+    .btn-secondary { color: var(--navy); border: 1px solid #d5deea; background: rgba(255,255,255,.75); }
+    .btn-secondary:hover { background: white; }
+    .hero-note { margin-top: 20px; color: #7b8797; font-size: 12px; }
+    .hero-note strong { color: #536276; }
+
+    .product-card {
+      position: relative; padding: 24px; border: 1px solid rgba(255,255,255,.9); border-radius: 24px;
+      background: rgba(255,255,255,.86); box-shadow: var(--shadow); transform: rotate(1deg);
     }
-    h1 {
-      margin: 25px 0 15px;
-      font-size: clamp(36px, 6vw, 58px);
-      line-height: 1.12;
+    .product-card::before { content: ""; position: absolute; z-index: -1; inset: 15px -15px -15px 15px; border: 1px solid rgba(196,154,74,.35); border-radius: 24px; }
+    .product-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 19px; border-bottom: 1px solid var(--line); }
+    .product-brand { display: flex; align-items: center; gap: 10px; }
+    .product-brand img { width: 42px; height: 36px; object-fit: contain; }
+    .product-brand strong { display: block; color: var(--navy); font-size: 14px; }
+    .product-brand small { color: var(--muted); font-size: 10px; }
+    .preview-pill { padding: 7px 10px; border-radius: 999px; color: #87672d; background: var(--gold-soft); font-size: 10px; font-weight: 800; }
+    .preview-heading { margin: 22px 0 15px; color: var(--navy); font-size: 16px; font-weight: 750; }
+    .preview-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 11px; }
+    .preview-item { min-height: 86px; padding: 14px; border: 1px solid var(--line); border-radius: 13px; background: #fff; }
+    .preview-icon { display: block; margin-bottom: 9px; color: var(--gold); font-size: 18px; }
+    .preview-item strong { display: block; color: #34465e; font-size: 11px; }
+    .preview-item span { display: block; margin-top: 3px; color: #8a96a5; font-size: 10px; }
+    .preview-foot { display: flex; align-items: center; gap: 9px; margin-top: 14px; padding: 12px 14px; border-radius: 12px; color: #5f7187; background: #f1f5f9; font-size: 11px; }
+    .preview-foot b { color: var(--navy); }
+
+    .section { padding: 82px 0; }
+    .section-soft { background: var(--wash); }
+    .section-head { max-width: 690px; margin: 0 auto 42px; text-align: center; }
+    .section-kicker { color: #9a783a; font-size: 11px; font-weight: 850; letter-spacing: .16em; text-transform: uppercase; }
+    h2 { margin: 12px 0 13px; color: var(--navy); font-size: clamp(30px, 4vw, 43px); line-height: 1.13; letter-spacing: -.04em; }
+    .section-head p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.8; }
+    .feature-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 17px; }
+    .feature-card { padding: 25px; border: 1px solid var(--line); border-radius: 17px; background: white; transition: transform .2s ease, box-shadow .2s ease; }
+    .feature-card:hover { transform: translateY(-4px); box-shadow: 0 14px 35px rgba(16,43,76,.07); }
+    .feature-symbol { display: grid; place-items: center; width: 46px; height: 46px; margin-bottom: 19px; border-radius: 13px; color: var(--navy); background: var(--wash-blue); font-size: 21px; }
+    .feature-card h3 { margin: 0 0 9px; color: var(--navy); font-size: 16px; }
+    .feature-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.75; }
+
+    .workflow { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; counter-reset: steps; }
+    .workflow-item { position: relative; padding: 24px; border-left: 2px solid #d8c18e; background: white; border-radius: 0 14px 14px 0; }
+    .workflow-item small { color: #a17d3b; font-size: 10px; font-weight: 850; letter-spacing: .13em; text-transform: uppercase; }
+    .workflow-item h3 { margin: 9px 0 7px; color: var(--navy); font-size: 15px; }
+    .workflow-item p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+
+    .pricing-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px; max-width: 880px; margin: 0 auto; align-items: stretch; }
+    .price-card { position: relative; padding: 30px; border: 1px solid var(--line); border-radius: 19px; background: white; }
+    .price-card.pro { border: 1.5px solid #d3b16f; box-shadow: 0 18px 42px rgba(16,43,76,.08); }
+    .popular { position: absolute; top: 17px; right: 17px; padding: 7px 10px; border-radius: 999px; color: #7c5d25; background: var(--gold-soft); font-size: 10px; font-weight: 850; }
+    .price-label { color: var(--muted); font-size: 12px; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
+    .price-card h3 { margin: 10px 0 8px; color: var(--navy); font-size: 25px; }
+    .price-desc { min-height: 44px; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .limits { margin: 20px 0; padding: 16px 0; border-block: 1px solid var(--line); color: #42546a; font-size: 13px; line-height: 2; }
+    .limits div::before { content: "✓"; margin-right: 9px; color: #9b793a; font-weight: 900; }
+    .price-list { display: grid; gap: 9px; margin: 18px 0 22px; }
+    .price-row { display: flex; justify-content: space-between; gap: 12px; color: #5c6d82; font-size: 13px; }
+    .price-row strong { color: var(--navy); white-space: nowrap; }
+    .price-card .btn { width: 100%; }
+    .pricing-note { margin: 22px auto 0; max-width: 700px; color: #7a8797; text-align: center; font-size: 11px; line-height: 1.7; }
+
+    .support-panel { display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 25px; padding: 36px; border-radius: 22px; color: white; background: var(--navy); }
+    .support-panel h2 { margin: 0 0 10px; color: white; font-size: 31px; }
+    .support-panel p { max-width: 590px; margin: 0; color: #c8d4e1; font-size: 14px; line-height: 1.8; }
+    .support-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
+    .support-actions .btn-primary { color: var(--navy); background: white; box-shadow: none; }
+    .support-actions .btn-secondary { color: white; border-color: rgba(255,255,255,.24); background: transparent; }
+
+    .site-footer { padding: 34px 0 25px; background: #0b2039; color: #b9c6d5; }
+    .footer-main { display: flex; justify-content: space-between; align-items: flex-start; gap: 35px; padding-bottom: 26px; }
+    .footer-brand { display: flex; align-items: center; gap: 12px; }
+    .footer-brand img { width: 48px; height: 42px; object-fit: contain; }
+    .footer-brand strong { display: block; color: white; font-size: 16px; }
+    .footer-brand span { display: block; margin-top: 4px; color: #91a3b8; font-size: 11px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; justify-content: flex-end; }
+    .footer-links a { color: #c4cfdb; text-decoration: none; font-size: 12px; }
+    .footer-links a:hover { color: white; }
+    .footer-bottom { display: flex; justify-content: space-between; gap: 15px; padding-top: 19px; border-top: 1px solid rgba(255,255,255,.12); color: #8396ac; font-size: 11px; }
+
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 42px; }
+      .hero-copy { max-width: 680px; }
+      .product-card { max-width: 570px; width: 100%; margin: 0 auto; }
+      .feature-grid { grid-template-columns: repeat(2,1fr); }
+      .support-panel { grid-template-columns: 1fr; }
+      .support-actions { justify-content: flex-start; }
     }
-    h1 span { color: #b68b43; }
-    .desc {
-      max-width: 620px;
-      margin: 0 auto;
-      color: #64748b;
-      font-size: 17px;
-      line-height: 1.8;
+    @media (max-width: 680px) {
+      .container { width: min(100% - 32px, 540px); }
+      .nav-wrap { min-height: 68px; }
+      .brand img { width: 45px; height: 42px; }
+      .brand-name strong { font-size: 16px; }
+      .menu-toggle { display: inline-grid; place-items: center; }
+      .nav-links { display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 15px 20px 20px; border-bottom: 1px solid var(--line); background: white; box-shadow: 0 14px 22px rgba(16,43,76,.07); flex-direction: column; align-items: stretch; gap: 0; }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 13px 4px; }
+      .nav-links .nav-login { margin-top: 8px; text-align: center; }
+      .hero { padding: 57px 0 55px; }
+      h1 { font-size: clamp(39px, 12vw, 54px); }
+      .hero-copy { font-size: 15px; }
+      .hero-actions { align-items: stretch; flex-direction: column; }
+      .hero-actions .btn { width: 100%; }
+      .product-card { padding: 17px; }
+      .preview-item { min-height: 80px; padding: 11px; }
+      .section { padding: 64px 0; }
+      .feature-grid, .workflow, .pricing-grid { grid-template-columns: 1fr; }
+      .feature-card { padding: 22px; }
+      .price-card { padding: 24px; }
+      .support-panel { padding: 27px 22px; }
+      .support-panel h2 { font-size: 27px; }
+      .support-actions { flex-direction: column; }
+      .support-actions .btn { width: 100%; }
+      .footer-main, .footer-bottom { flex-direction: column; }
+      .footer-links { justify-content: flex-start; gap: 14px 18px; }
     }
-    .login {
-      display: inline-block;
-      margin-top: 32px;
-      padding: 15px 30px;
-      background: #17345c;
-      color: white;
-      border-radius: 9px;
-      text-decoration: none;
-      font-weight: 700;
-    }
-    .login:hover { background: #244b7b; }
-    .features {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 15px;
-      margin-top: 55px;
-    }
-    .feature {
-      background: white;
-      border: 1px solid #e8edf4;
-      border-radius: 12px;
-      padding: 20px;
-      min-width: 190px;
-      color: #40516b;
-    }
-    footer {
-      padding: 25px;
-      text-align: center;
-      color: #8390a3;
-      font-size: 13px;
-      border-top: 1px solid #e8edf4;
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">FraDesign <span>GuruKit</span></div>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#beranda" aria-label="FraDesign GuruKit - Beranda">
+        <img src="./fgurukit-logo.png" alt="Logo FGuruKit">
+        <span class="brand-name"><strong>FraDesign GuruKit</strong><span>Platform Administrasi Guru</span></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="primaryNav">☰</button>
+      <nav class="nav-links" id="primaryNav" aria-label="Navigasi utama">
+        <a href="#fitur">Fitur</a>
+        <a href="#cara-kerja">Cara Kerja</a>
+        <a href="#paket">Paket</a>
+        <a href="https://fradesign.web.id/panduan-masuk.html" target="_blank" rel="noopener noreferrer">Panduan</a>
+        <a class="nav-login" href="https://script.google.com/macros/s/AKfycbzk_RFkEYgB_YNzsQGVxGKFvuhwwAiuojvVYkY03UJlb4sB076DfaHxSpALACIUNIBXIA/exec" target="_blank" rel="noopener noreferrer">Login GuruKit ↗</a>
+      </nav>
+    </div>
   </header>
 
-  <main class="hero">
-    <div class="tag">PLATFORM ADMINISTRASI GURU</div>
-    <h1>Administrasi Guru,<br><span>Lebih Mudah.</span></h1>
-    <p class="desc">
-      Selamat datang di FraDesign GuruKit.
-      Platform digital untuk membantu guru mengelola
-      administrasi pembelajaran secara praktis dan terstruktur.
-    </p>
+  <main>
+    <section class="hero" id="beranda">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span> Platform administrasi guru</div>
+          <h1>Administrasi Guru,<br><em>Lebih Terarah.</em></h1>
+          <p class="hero-copy">Kelola kebutuhan administrasi pembelajaran dalam satu tempat. FraDesign GuruKit membantu guru menata data siswa, jurnal, penilaian, dan laporan agar pekerjaan harian lebih praktis dan terstruktur.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://script.google.com/macros/s/AKfycbzk_RFkEYgB_YNzsQGVxGKFvuhwwAiuojvVYkY03UJlb4sB076DfaHxSpALACIUNIBXIA/exec" target="_blank" rel="noopener noreferrer">Masuk ke GuruKit <span aria-hidden="true">→</span></a>
+            <a class="btn btn-secondary" href="#fitur">Jelajahi Fitur <span aria-hidden="true">↓</span></a>
+          </div>
+          <p class="hero-note"><strong>Praktis untuk rutinitas guru.</strong> Akses aplikasi melalui akun Google Anda.</p>
+        </div>
 
-    <a class="login"
-   href="https://script.google.com/macros/s/AKfycbzk_RFkEYgB_YNzsQGVxGKFvuhwwAiuojvVYkY03UJlb4sB076DfaHxSpALACIUNIBXIA/exec"
-   target="_blank"
-   rel="noopener">
-  Login GuruKit →
-</a>
+        <div class="product-card" aria-label="Ilustrasi modul GuruKit">
+          <div class="product-top">
+            <div class="product-brand">
+              <img src="./fgurukit-logo.png" alt="">
+              <div><strong>FraDesign GuruKit</strong><small>Administrasi pembelajaran</small></div>
+            </div>
+            <span class="preview-pill">WORKSPACE GURU</span>
+          </div>
+          <div class="preview-heading">Kelola kegiatan mengajar</div>
+          <div class="preview-grid">
+            <div class="preview-item"><span class="preview-icon">▤</span><strong>Data Siswa</strong><span>Data dan rombongan belajar</span></div>
+            <div class="preview-item"><span class="preview-icon">▦</span><strong>Jurnal Mengajar</strong><span>Catatan kegiatan pembelajaran</span></div>
+            <div class="preview-item"><span class="preview-icon">✓</span><strong>Penilaian</strong><span>Komponen dan hasil belajar</span></div>
+            <div class="preview-item"><span class="preview-icon">▥</span><strong>Laporan</strong><span>Rekap dan dokumentasi</span></div>
+          </div>
+          <div class="preview-foot"><span aria-hidden="true">✦</span><span><b>Satu aplikasi</b> untuk membantu pekerjaan administrasi guru lebih tertata.</span></div>
+        </div>
+      </div>
+    </section>
 
-    <div class="features">
-      <div class="feature">📚 Data Siswa & Kelas</div>
-      <div class="feature">📝 Jurnal & Penilaian</div>
-      <div class="feature">📊 Laporan Pembelajaran</div>
-    </div>
+    <section class="section" id="fitur">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Fitur GuruKit</div>
+          <h2>Hal penting dalam satu alur kerja</h2>
+          <p>GuruKit dirancang untuk membantu pengelolaan administrasi pembelajaran dari pengaturan kelas sampai dokumentasi hasil belajar.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card"><div class="feature-symbol">▤</div><h3>Data Siswa & Kelas</h3><p>Kelola data siswa dan rombongan belajar sebagai dasar administrasi pembelajaran.</p></article>
+          <article class="feature-card"><div class="feature-symbol">▦</div><h3>Jurnal Mengajar</h3><p>Catat kegiatan pembelajaran dan dokumentasikan aktivitas mengajar secara terstruktur.</p></article>
+          <article class="feature-card"><div class="feature-symbol">✓</div><h3>Penilaian</h3><p>Kelola komponen penilaian dan data hasil belajar sesuai kebutuhan pengelolaan kelas.</p></article>
+          <article class="feature-card"><div class="feature-symbol">◷</div><h3>Absensi</h3><p>Bantu pencatatan kehadiran siswa dalam administrasi pembelajaran.</p></article>
+          <article class="feature-card"><div class="feature-symbol">▥</div><h3>Rekap & Laporan</h3><p>Susun rekap informasi pembelajaran agar lebih mudah ditinjau dan didokumentasikan.</p></article>
+          <article class="feature-card"><div class="feature-symbol">⤓</div><h3>Backup Data</h3><p>Tersedia sarana pencadangan data untuk membantu pengguna menjaga salinan database.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="cara-kerja">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Mulai menggunakan</div>
+          <h2>Mulai dengan langkah sederhana</h2>
+          <p>Gunakan alamat resmi GuruKit sebagai pintu masuk menuju aplikasi.</p>
+        </div>
+        <div class="workflow">
+          <article class="workflow-item"><small>Langkah 01</small><h3>Buka GuruKit</h3><p>Klik tombol Login GuruKit untuk membuka aplikasi pada tab baru.</p></article>
+          <article class="workflow-item"><small>Langkah 02</small><h3>Masuk dengan akun Google</h3><p>Ikuti proses masuk dan pemberian izin akses yang ditampilkan Google.</p></article>
+          <article class="workflow-item"><small>Langkah 03</small><h3>Kelola administrasi</h3><p>Gunakan menu yang tersedia sesuai paket dan hak akses akun Anda.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="paket">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Pilihan paket</div>
+          <h2>Pilih sesuai kebutuhan</h2>
+          <p>Mulai menggunakan paket Free, lalu tingkatkan ke Pro saat kebutuhan administrasi bertambah.</p>
+        </div>
+        <div class="pricing-grid">
+          <article class="price-card">
+            <div class="price-label">Untuk memulai</div>
+            <h3>Free</h3>
+            <p class="price-desc">Gunakan fitur dasar GuruKit untuk kebutuhan administrasi awal.</p>
+            <div class="limits">
+              <div>Maksimal 50 siswa</div>
+              <div>Maksimal 2 kelas</div>
+              <div>Tanpa biaya langganan</div>
+            </div>
+            <a class="btn btn-secondary" href="https://script.google.com/macros/s/AKfycbzk_RFkEYgB_YNzsQGVxGKFvuhwwAiuojvVYkY03UJlb4sB076DfaHxSpALACIUNIBXIA/exec" target="_blank" rel="noopener noreferrer">Mulai dengan Free →</a>
+          </article>
+          <article class="price-card pro">
+            <span class="popular">FITUR LEBIH LENGKAP</span>
+            <div class="price-label">Untuk kebutuhan berkembang</div>
+            <h3>Pro</h3>
+            <p class="price-desc">Kapasitas lebih besar dan akses Buku Jurnal Semester.</p>
+            <div class="limits">
+              <div>Maksimal 5.000 siswa</div>
+              <div>Maksimal 100 kelas</div>
+              <div>Termasuk Buku Jurnal Semester</div>
+            </div>
+            <div class="price-list" aria-label="Pilihan masa aktif Pro">
+              <div class="price-row"><span>30 hari</span><strong>Rp15.000</strong></div>
+              <div class="price-row"><span>90 hari</span><strong>Rp39.000</strong></div>
+              <div class="price-row"><span>365 hari</span><strong>Rp99.000</strong></div>
+            </div>
+            <a class="btn btn-primary" href="https://script.google.com/macros/s/AKfycbzk_RFkEYgB_YNzsQGVxGKFvuhwwAiuojvVYkY03UJlb4sB076DfaHxSpALACIUNIBXIA/exec" target="_blank" rel="noopener noreferrer">Lihat pilihan Pro →</a>
+          </article>
+        </div>
+        <p class="pricing-note">Harga dan batas paket mengikuti ketentuan layanan yang berlaku di dalam aplikasi. Aktivasi Pro dilakukan sesuai pilihan masa aktif dan tidak diperpanjang otomatis. Baca Syarat & Ketentuan sebelum melakukan pembayaran.</p>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="bantuan">
+      <div class="container">
+        <div class="support-panel">
+          <div>
+            <h2>Butuh bantuan menggunakan GuruKit?</h2>
+            <p>Pelajari panduan masuk atau hubungi tim FraDesign melalui kanal bantuan resmi. Untuk informasi penggunaan dan pengelolaan data, baca kebijakan yang tersedia.</p>
+          </div>
+          <div class="support-actions">
+            <a class="btn btn-primary" href="https://wa.me/6285187092383" target="_blank" rel="noopener noreferrer">Hubungi Bantuan ↗</a>
+            <a class="btn btn-secondary" href="https://fradesign.web.id/panduan-masuk.html" target="_blank" rel="noopener noreferrer">Buka Panduan</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer>
-    © 2026 FraDesign GuruKit · All Rights Reserved
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <img src="./fgurukit-logo.png" alt="Logo FGuruKit">
+          <div><strong>FraDesign GuruKit</strong><span>Platform administrasi guru</span></div>
+        </div>
+        <nav class="footer-links" aria-label="Tautan informasi">
+          <a href="https://fradesign.web.id/panduan-masuk.html" target="_blank" rel="noopener noreferrer">Panduan Masuk</a>
+          <a href="https://fradesign.web.id/privasi.html" target="_blank" rel="noopener noreferrer">Kebijakan Privasi</a>
+          <a href="https://fradesign.web.id/syarat.html" target="_blank" rel="noopener noreferrer">Syarat & Ketentuan</a>
+          <a href="mailto:fradesign.gov@gmail.com">Email</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> FraDesign GuruKit. Hak cipta dilindungi.</span>
+        <span>Dibuat untuk mendukung administrasi pembelajaran.</span>
+      </div>
+    </div>
   </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const primaryNav = document.getElementById('primaryNav');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = primaryNav.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'Tutup menu' : 'Buka menu');
+      menuToggle.textContent = isOpen ? '×' : '☰';
+    });
+    primaryNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        primaryNav.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Buka menu');
+        menuToggle.textContent = '☰';
+      });
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
